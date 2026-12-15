@@ -1,0 +1,86 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+enum TaskStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+}
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+enum MemberRole {
+  OWNER
+  ADMIN
+  MEMBER
+}
+model User {
+  id String @id @default(cuid())
+  name String
+  email String @unique
+  createdAt DateTime @default(now())
+  memberships Membership[]
+  tasks Task[]
+}
+model Company {
+  id String @id @default(cuid())
+  name String @unique
+  createdAt DateTime @default(now())
+  memberships Membership[]
+  tasks Task[]
+  notes Note[]
+  categories Category[]
+}
+model Membership {
+  id String @id @default(cuid())
+  userId String
+  companyId String
+  role MemberRole @default(MEMBER)
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  company Company @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  @@unique([userId, companyId])
+}
+model Task {
+  id String @id @default(cuid())
+  title String
+  description String?
+  status TaskStatus @default(PENDING)
+  priority Priority @default(MEDIUM)
+  dueDate DateTime?
+  isPinned Boolean @default(false)
+  companyId String
+  userId String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  company Company @relation(fields: [companyId], references: [id])
+  user User @relation(fields: [userId], references: [id])
+  @@index([companyId, status])
+  @@index([userId])
+}
+model Note {
+  id String @id @default(cuid())
+  title String
+  content String
+  isPinned Boolean @default(false)
+  companyId String
+  categoryId String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  company Company @relation(fields: [companyId], references: [id])
+  category Category? @relation(fields: [categoryId], references: [id])
+}
+model Category {
+  id String @id @default(cuid())
+  name String
+  companyId String
+  company Company @relation(fields: [companyId], references: [id])
+  notes Note[]
+  @@unique([companyId, name])
+}
