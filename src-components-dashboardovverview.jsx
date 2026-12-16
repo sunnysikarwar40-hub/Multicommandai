@@ -111,3 +111,4 @@ export default function DashboardOverview() {
     </main>
   );
 }
+import "./Dashboard.css";
