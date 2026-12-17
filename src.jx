@@ -5,3 +5,6 @@ function Dashboard(){const[connection,setConnection]=useState('loading'),[error,
 import CompanyManager from "./components/CompanyManager";
 import DashboardOverview from "./components/DashboardOverview";
 import NotesManager from "./NotesManager";
+const [notes, setNotes] = useState(() => {
+  return JSON.parse(localStorage.getItem("notes")) || [];
+});
