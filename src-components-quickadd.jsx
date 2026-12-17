@@ -1,108 +1,285 @@
 
-import { useState } from "react";
-import { createTask } from "../services/api";
-import { createCompany } from "../services/companyApi";
 
-export default function QuickAdd({ onAdded }) {
-  const [type, setType] = useState("task");
-  const [title, setTitle] = useState("");
-  const [description, setDescription] = useState("");
-  const [priority, setPriority] = useState("Medium");
-  const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState("");
+import React, { useEffect, useState } from "react";
+import "./QuickAdd.css";
 
-  async function handleSubmit(e) {
-    e.preventDefault();
-    setLoading(true);
-    setMessage("");
+const STORAGE_KEY = "bcc_tasks";
 
-    try {
-      if (type === "task") {
-        await createTask({
-          title: title.trim(),
-          description: description.trim(),
-          priority
-        });
-      } else {
-        await createCompany({
-          name: title.trim(),
-          industry: description.trim()
-        });
-      }
-
-      setMessage(
-        `${type === "task" ? "Task" : "Company"} added successfully!`
-      );
-
-      setTitle("");
-      setDescription("");
-      setPriority("Medium");
-
-      if (onAdded) await onAdded();
-    } catch (error) {
-      setMessage(error.message);
-    } finally {
-      setLoading(false);
-    }
+const initialTasks = () => {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  } catch {
+    return [];
   }
+};
+
+export default function QuickAdd() {
+  const [tasks, setTasks] = useState(initialTasks);
+  const [title, setTitle] = useState("");
+  const [company, setCompany] = useState("Pure Reach Connect");
+  const [priority, setPriority] = useState("Medium");
+  const [editingId, setEditingId] = useState(null);
+  const [filter, setFilter] = useState("All");
+  const [search, setSearch] = useState("");
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+  }, [tasks]);
+
+  const addTask = (e) => {
+    e.preventDefault();
+
+    if (!title.trim()) return;
+
+    const newTask = {
+      id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      title: title.trim(),
+      company,
+      priority,
+      completed: false,
+      createdAt: new Date().toISOString(),
+    };
+
+    setTasks((previous) => [newTask, ...previous]);
+    setTitle("");
+    setPriority("Medium");
+  };
+
+  const toggleTask = (id) => {
+    setTasks((previous) =>
+      previous.map((task) =>
+        task.id === id
+          ? { ...task, completed: !task.completed }
+          : task
+      )
+    );
+  };
+
+  const deleteTask = (id) => {
+    if (!window.confirm("Delete this task?")) return;
+
+    setTasks((previous) =>
+      previous.filter((task) => task.id !== id)
+    );
+
+    if (editingId === id) setEditingId(null);
+  };
+
+  const editTask = (task) => {
+    setEditingId(task.id);
+    setTitle(task.title);
+    setCompany(task.company);
+    setPriority(task.priority);
+  };
+
+  const saveTask = (e) => {
+    e.preventDefault();
+
+    if (!title.trim()) return;
+
+    setTasks((previous) =>
+      previous.map((task) =>
+        task.id === editingId
+          ? {
+              ...task,
+              title: title.trim(),
+              company,
+              priority,
+            }
+          : task
+      )
+    );
+
+    resetForm();
+  };
+
+  const resetForm = () => {
+    setTitle("");
+    setCompany("Pure Reach Connect");
+    setPriority("Medium");
+    setEditingId(null);
+  };
+
+  const visibleTasks = tasks.filter((task) => {
+    const matchesFilter =
+      filter === "All" ||
+      (filter === "Completed" && task.completed) ||
+      (filter === "Pending" && !task.completed) ||
+      task.priority === filter ||
+      task.company === filter;
+
+    const matchesSearch =
+      task.title.toLowerCase().includes(search.toLowerCase()) ||
+      task.company.toLowerCase().includes(search.toLowerCase());
+
+    return matchesFilter && matchesSearch;
+  });
+
+  const completedCount = tasks.filter((task) => task.completed).length;
+  const pendingCount = tasks.length - completedCount;
 
   return (
-    <section className="quick-add">
-      <h2>Quick Add</h2>
-
-      <div className="quick-add-tabs">
-        <button
-          type="button"
-          onClick={() => setType("task")}
-          aria-pressed={type === "task"}
-        >
-          Add Task
-        </button>
-
-        <button
-          type="button"
-          onClick={() => setType("company")}
-          aria-pressed={type === "company"}
-        >
-          Add Company
-        </button>
+    <section className="quickadd-container">
+      <div className="quickadd-heading">
+        <div>
+          <h2>Task Management</h2>
+          <p>Create, assign and track your business tasks.</p>
+        </div>
+        <span className="task-total">{tasks.length} Total Tasks</span>
       </div>
 
-      <form onSubmit={handleSubmit}>
+      <div className="task-stats">
+        <div className="task-stat">
+          <span>Total Tasks</span>
+          <strong>{tasks.length}</strong>
+        </div>
+        <div className="task-stat">
+          <span>Pending</span>
+          <strong>{pendingCount}</strong>
+        </div>
+        <div className="task-stat">
+          <span>Completed</span>
+          <strong>{completedCount}</strong>
+        </div>
+      </div>
+
+      <form
+        className="quickadd-form"
+        onSubmit={editingId ? saveTask : addTask}
+      >
+        <h3>{editingId ? "Edit Task" : "Quick Add Task"}</h3>
+
         <input
+          type="text"
+          placeholder="Enter your task..."
           value={title}
-          onChange={e => setTitle(e.target.value)}
-          placeholder={
-            type === "task" ? "Task title" : "Company name"
-          }
+          onChange={(e) => setTitle(e.target.value)}
           required
         />
 
-        <input
-          value={description}
-          onChange={e => setDescription(e.target.value)}
-          placeholder={
-            type === "task" ? "Task description" : "Industry"
-          }
-        />
+        <div className="task-form-row">
+          <select
+            value={company}
+            onChange={(e) => setCompany(e.target.value)}
+          >
+            <option>Pure Reach Connect</option>
+            <option>MarketPlusAI</option>
+            <option>MetaX</option>
+          </select>
 
-        {type === "task" && (
           <select
             value={priority}
-            onChange={e => setPriority(e.target.value)}
+            onChange={(e) => setPriority(e.target.value)}
           >
-            <option>Low</option>
-            <option>Medium</option>
             <option>High</option>
+            <option>Medium</option>
+            <option>Low</option>
           </select>
-        )}
 
-        <button type="submit" disabled={loading}>
-          {loading ? "Saving..." : "Save"}
-        </button>
+          <button type="submit" className="add-task-btn">
+            {editingId ? "Save Changes" : "+ Add Task"}
+          </button>
+
+          {editingId && (
+            <button
+              type="button"
+              className="cancel-task-btn"
+              onClick={resetForm}
+            >
+              Cancel
+            </button>
+          )}
+        </div>
       </form>
 
-      {message && <p role="status">{message}</p>}
+      <div className="task-list-heading">
+        <h3>Your Tasks</h3>
+        <span>{visibleTasks.length} displayed</span>
+      </div>
+
+      <div className="task-filters">
+        <input
+          type="search"
+          placeholder="Search tasks or companies..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+
+        <select
+          value={filter}
+          onChange={(e) => setFilter(e.target.value)}
+        >
+          <option>All</option>
+          <option>Pending</option>
+          <option>Completed</option>
+          <option>High</option>
+          <option>Medium</option>
+          <option>Low</option>
+          <option>Pure Reach Connect</option>
+          <option>MarketPlusAI</option>
+          <option>MetaX</option>
+        </select>
+      </div>
+
+      <div className="task-list">
+        {visibleTasks.length === 0 ? (
+          <div className="empty-tasks">
+            <h3>No tasks found</h3>
+            <p>Add a new task or change your search filters.</p>
+          </div>
+        ) : (
+          visibleTasks.map((task) => (
+            <div
+              className={`task-card ${task.completed ? "completed-task" : ""}`}
+              key={task.id}
+            >
+              <div className="task-main">
+                <button
+                  type="button"
+                  className={`task-check ${task.completed ? "checked" : ""}`}
+                  onClick={() => toggleTask(task.id)}
+                  aria-label={task.completed ? "Reopen task" : "Complete task"}
+                  title={task.completed ? "Reopen task" : "Complete task"}
+                >
+                  {task.completed ? "✓" : ""}
+                </button>
+
+                <div className="task-information">
+                  <h4>{task.title}</h4>
+                  <span>{task.company}</span>
+                  <small>
+                    Created: {new Date(task.createdAt).toLocaleDateString()}
+                  </small>
+                </div>
+              </div>
+
+              <div className="task-right">
+                <span className={`priority-badge ${task.priority.toLowerCase()}`}>
+                  {task.priority}
+                </span>
+
+                <span className="task-status">
+                  {task.completed ? "Completed" : "Pending"}
+                </span>
+
+                <div className="task-buttons">
+                  <button type="button" onClick={() => editTask(task)}>
+                    Edit
+                  </button>
+                  <button
+                    type="button"
+                    className="task-delete"
+                    onClick={() => deleteTask(task.id)}
+                  >
+                    Delete
+                  </button>
+                </div>
+              </div>
+            </div>
+          ))
+        )}
+      </div>
     </section>
   );
 }
+
