@@ -50,3 +50,4 @@ const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 )}
 
 import "./MobileNavigation.css";
+import "./ResponsiveSections.css";
