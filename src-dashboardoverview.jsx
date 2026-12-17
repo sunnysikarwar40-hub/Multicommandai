@@ -139,3 +139,28 @@ export default function DashboardOverview() {
     </section>
   );
 }
+<div className="stats-grid">
+  <div className="stat-card">
+    <span className="stat-label">Total Tasks</span>
+    <h2>{totalTasks}</h2>
+    <p>All tasks created</p>
+  </div>
+
+  <div className="stat-card">
+    <span className="stat-label">Pending Tasks</span>
+    <h2>{pendingTasks}</h2>
+    <p>Tasks awaiting completion</p>
+  </div>
+
+  <div className="stat-card">
+    <span className="stat-label">Completed Tasks</span>
+    <h2>{completedTasks}</h2>
+    <p>Tasks successfully completed</p>
+  </div>
+
+  <div className="stat-card">
+    <span className="stat-label">Total Notes</span>
+    <h2>{totalNotes}</h2>
+    <p>Saved notes</p>
+  </div>
+</div>
