@@ -22,10 +22,13 @@ export default function QuickAdd() {
   const [filter, setFilter] = useState("All");
   const [search, setSearch] = useState("");
 
-  useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
-  }, [tasks]);
+ useEffect(() => {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
 
+  window.dispatchEvent(
+    new Event("bcc-data-updated")
+  );
+}, [tasks]);
   const addTask = (e) => {
     e.preventDefault();
 
