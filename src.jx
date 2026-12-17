@@ -48,3 +48,5 @@ const [isSidebarOpen, setIsSidebarOpen] = useState(false);
     onClick={() => setIsSidebarOpen(false)}
   />
 )}
+
+import "./MobileNavigation.css";
