@@ -1,0 +1,161 @@
+
+.notes-manager {
+  margin-top: 28px;
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--card-bg, #ffffff);
+  border: 1px solid var(--border-color, #e5e7eb);
+}
+
+.notes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.notes-header h2 {
+  margin: 0;
+  font-size: 21px;
+}
+
+.notes-header p {
+  margin: 6px 0 0;
+  color: #888;
+  font-size: 13px;
+}
+
+.notes-count {
+  background: #eef2ff;
+  color: #4f46e5;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.notes-controls {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.notes-controls input,
+.notes-controls select {
+  min-width: 0;
+  padding: 11px 13px;
+  border: 1px solid #dfe3e8;
+  border-radius: 9px;
+  font-size: 13px;
+  background: transparent;
+  color: inherit;
+}
+
+.notes-controls input {
+  flex: 1;
+}
+
+.managed-notes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.managed-note {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid #e6e8ed;
+  border-radius: 12px;
+  background: var(--note-bg, #fafafa);
+}
+
+.managed-note-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 13px;
+}
+
+.note-company {
+  color: #4f46e5;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.note-date {
+  color: #999;
+  font-size: 11px;
+}
+
+.managed-note-content {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 45px;
+}
+
+.note-actions {
+  display: flex;
+  gap: 9px;
+  margin-top: 14px;
+}
+
+.note-actions button {
+  padding: 8px 13px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+  background: #e8edff;
+  color: #3949ab;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.note-actions .delete-note {
+  background: #feecec;
+  color: #dc2626;
+}
+
+.note-actions .cancel-note {
+  background: #eeeeee;
+  color: #555;
+}
+
+.note-edit-area textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  resize: vertical;
+  font: inherit;
+  background: transparent;
+  color: inherit;
+}
+
+.notes-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 35px 15px;
+  color: #888;
+}
+
+.notes-empty h3 {
+  color: inherit;
+}
+
+@media (max-width: 650px) {
+  .managed-notes {
+    grid-template-columns: 1fr;
+  }
+
+  .notes-controls {
+    flex-direction: column;
+  }
+
+  .notes-header {
+    align-items: flex-start;
+  }
+}
