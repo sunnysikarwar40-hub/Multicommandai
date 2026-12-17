@@ -15,6 +15,14 @@ export default function NotesManager({ notes = [], setNotes }) {
     "MetaX",
   ];
 
+  useEffect(() => {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+
+  window.dispatchEvent(
+    new Event("bcc-data-updated")
+  );
+}, [notes]);
+
   const getText = (note) =>
     note.content ?? note.text ?? note.description ?? "";
 
