@@ -1,0 +1,104 @@
+
+/* PHASE 6 - RESPONSIVE TASKS AND NOTES */
+
+/* Main sections */
+.tasks-section,
+.notes-section {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Task and note lists */
+.task-list,
+.notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Individual task and note cards */
+.task-item,
+.note-item {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: anywhere;
+  padding: 16px;
+  border-radius: 12px;
+  background: #111c30;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+/* Keep long text inside cards */
+.task-item p,
+.note-item p,
+.task-item h3,
+.note-item h3 {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Buttons and controls */
+.task-item button,
+.note-item button {
+  max-width: 100%;
+}
+
+/* Tablet */
+@media screen and (max-width: 768px) {
+  .tasks-section,
+  .notes-section {
+    padding: 14px;
+  }
+
+  .task-list,
+  .notes-list {
+    gap: 12px;
+  }
+
+  .task-item,
+  .note-item {
+    padding: 14px;
+  }
+}
+
+/* Mobile */
+@media screen and (max-width: 480px) {
+  .tasks-section,
+  .notes-section {
+    padding: 10px;
+  }
+
+  .task-item,
+  .note-item {
+    padding: 12px;
+    border-radius: 10px;
+  }
+
+  .task-item button,
+  .note-item button {
+    font-size: 12px;
+    padding: 8px 10px;
+  }
+
+  .task-item input,
+  .task-item select,
+  .note-item input,
+  .note-item textarea,
+  .note-item select {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* Prevent horizontal page overflow */
+html,
+body,
+#root {
+  max-width: 100%;
+  overflow-x: hidden;
+}
