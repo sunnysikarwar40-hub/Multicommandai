@@ -18,3 +18,33 @@ import { useState } from "react";
 
 // Inside your App component:
 const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+
+
+<aside className={`sidebar ${isSidebarOpen ? "open" : ""}`}>
+  <button
+    className="close-menu"
+    onClick={() => setIsSidebarOpen(false)}
+    aria-label="Close navigation"
+  >
+    ✕
+  </button>
+
+  {/* KEEP YOUR EXISTING SIDEBAR CONTENT HERE */}
+</aside>
+
+
+<button
+  className="mobile-menu"
+  onClick={() => setIsSidebarOpen(true)}
+  aria-label="Open navigation"
+>
+  ☰
+</button>
+
+
+{isSidebarOpen && (
+  <div
+    className="sidebar-overlay"
+    onClick={() => setIsSidebarOpen(false)}
+  />
+)}
