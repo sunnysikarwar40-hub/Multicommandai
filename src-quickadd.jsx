@@ -269,7 +269,16 @@ export default function QuickAdd() {
                     type="button"
                     className="task-delete"
                     onClick={() => deleteTask(task.id)}
+                    <div className="tasks-section">
+  {/* Keep your existing Tasks section content here */}
+</div>
+                  <div className="task-list">
+  {/* Keep your existing task cards/items here */}
+</div>
                   >
+                  <div className="task-item">
+  {/* Existing task details, buttons and controls */}
+</div>
                     Delete
                   </button>
                 </div>
