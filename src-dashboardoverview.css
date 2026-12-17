@@ -131,6 +131,94 @@
     grid-template-columns: 1fr;
   }
 
+/* PHASE 6 - RESPONSIVE DASHBOARD KPI CARDS */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  min-width: 0;
+  padding: 22px;
+  border-radius: 16px;
+  background: #111c30;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(59, 130, 246, 0.5);
+}
+
+.stat-label {
+  display: block;
+  color: #94a3b8;
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+
+.stat-card h2 {
+  color: #f8fafc;
+  font-size: clamp(24px, 3vw, 32px);
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+}
+
+.stat-card p {
+  color: #94a3b8;
+  font-size: 12px;
+  margin: 0;
+}
+
+/* Tablet */
+@media screen and (max-width: 1024px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .stat-card {
+    padding: 18px;
+  }
+}
+
+/* Mobile */
+@media screen and (max-width: 600px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 14px;
+    border-radius: 12px;
+  }
+
+  .stat-label {
+    font-size: 11px;
+  }
+
+  .stat-card h2 {
+    font-size: 24px;
+  }
+
+  .stat-card p {
+    font-size: 11px;
+  }
+}
+
+/* Very small screens */
+@media screen and (max-width: 360px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
   .overview-heading {
     align-items: flex-start;
     flex-direction: column;
