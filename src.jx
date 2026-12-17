@@ -13,3 +13,8 @@ import NotesManager from "./NotesManager";
 import DashboardOverview from "./DashboardOverview";
 import QuickAdd from "./QuickAdd";
 import NotesManager from "./NotesManager";
+
+import { useState } from "react";
+
+// Inside your App component:
+const [isSidebarOpen, setIsSidebarOpen] = useState(false);
