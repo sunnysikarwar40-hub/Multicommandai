@@ -209,3 +209,12 @@ export default function NotesManager() {
     </section>
   );
 }
+<div className="notes-section">
+  {/* Keep your existing Notes section content here */}
+</div>
+<div className="notes-list">
+  {/* Keep your existing notes here */}
+</div>
+<div className="note-item">
+  {/* Existing note details and action buttons */}
+</div>
