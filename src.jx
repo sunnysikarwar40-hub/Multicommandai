@@ -10,3 +10,6 @@ const [notes, setNotes] = useState(() => {
   return JSON.parse(localStorage.getItem("notes")) || [];
 });
 import NotesManager from "./NotesManager";
+import DashboardOverview from "./DashboardOverview";
+import QuickAdd from "./QuickAdd";
+import NotesManager from "./NotesManager";
